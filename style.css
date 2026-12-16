@@ -67,3 +67,11 @@ html{color-scheme:dark;background:#000}body{background:#000}.site,.cover-stage{c
 .hero-media{filter:grayscale(1);object-position:center 48%;}
 @media(max-height:590px){.envelope-copy{top:29%}.envelope-copy h1{font-size:32px}.envelope-kicker{margin-bottom:5px}.envelope-date{margin-top:7px}.wax-seal{width:65px}.envelope-hint{top:calc(56% + 37px);font-size:10px}}
 @media(prefers-reduced-motion:reduce){.envelope-cover,.envelope-cover *{transition:none!important;animation:none!important;}}
+
+/* v5.3: video first, no visible broken-photo labels. */
+.hero video{filter:grayscale(1);object-position:center 48%;pointer-events:none}
+img[data-stock-fallback]{visibility:hidden}
+img[data-stock-fallback][data-stock-loaded="true"]{visibility:visible}
+.date-art.stock-unavailable{display:none}
+.quote.stock-unavailable{background:linear-gradient(145deg,#555,#292929)}
+.scene.stock-unavailable{background:linear-gradient(145deg,#555,#292929)}

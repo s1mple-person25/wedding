@@ -1,10 +1,13 @@
 
-const $=id=>document.getElementById(id);document.documentElement.style.setProperty('--lace','url("assets/images/images-1.png")');const cover=$('cover'),main=$('main');let opened=false;const music=$('weddingMusic'),musicToggle=$('musicToggle');function syncMusic(){const playing=!music.paused&&!music.ended;musicToggle.setAttribute('aria-pressed',String(playing));const label=playing?'Выключить музыку':'Включить музыку';musicToggle.setAttribute('aria-label',label);musicToggle.title=label;musicToggle.querySelector('.music-label').textContent=label}function startMusic(){try{const attempt=music.play();if(attempt&&attempt.catch)attempt.catch(syncMusic)}catch(e){syncMusic()}}music.addEventListener('play',syncMusic);music.addEventListener('pause',syncMusic);music.addEventListener('ended',syncMusic);music.addEventListener('error',syncMusic);musicToggle.addEventListener('click',()=>{if(music.paused)startMusic();else music.pause()});const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);document.documentElement.style.setProperty('--lace','url("assets/images/images-1.png")');const cover=$('cover'),main=$('main'),video=$('heroVideo');let opened=false;const music=$('weddingMusic'),musicToggle=$('musicToggle');function syncMusic(){const playing=!music.paused&&!music.ended;musicToggle.setAttribute('aria-pressed',String(playing));const label=playing?'Выключить музыку':'Включить музыку';musicToggle.setAttribute('aria-label',label);musicToggle.title=label;musicToggle.querySelector('.music-label').textContent=label}function startMusic(){try{const attempt=music.play();if(attempt&&attempt.catch)attempt.catch(syncMusic)}catch(e){syncMusic()}}music.addEventListener('play',syncMusic);music.addEventListener('pause',syncMusic);music.addEventListener('ended',syncMusic);music.addEventListener('error',syncMusic);musicToggle.addEventListener('click',()=>{if(music.paused)startMusic();else music.pause()});video.muted=true;video.defaultMuted=true;video.playsInline=true;video.addEventListener('playing',()=>video.classList.add('ready'));const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function openInvitation(){
  if(opened)return;opened=true;
  $('open').setAttribute('aria-disabled','true');
  window.scrollTo({top:0,left:0,behavior:'instant'});
  cover.classList.add('opening');document.body.classList.add('opened');
+ // Start both media elements inside the user's tap (required by iOS).
+ startMusic();
+ video.play().catch(()=>{});
  function finish(){cover.hidden=true;cover.classList.remove('opening');cover.classList.add('gone');cover.setAttribute('aria-hidden','true');main.inert=false;document.body.classList.remove('locked');$('welcome').querySelector('.reveal')?.classList.add('visible');}
  setTimeout(finish,reduced?0:1750);
 }
@@ -17,13 +20,16 @@ document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle'
 
 (function(){
   document.querySelectorAll('img[data-stock-fallback]').forEach(function(img){
-    const alternatives=img.dataset.stockFallback.split('|');
+    const alternatives=img.dataset.stockFallback.split('|').filter(Boolean);
+    const parent=img.parentElement;
     function retry(){
+      img.style.visibility='hidden';
       if(alternatives.length){img.src=alternatives.shift();}
-      else{img.style.visibility='hidden';img.dataset.stockLoaded='false';}
+      else{img.dataset.stockLoaded='false';parent.classList.add('stock-unavailable');}
     }
+    function loaded(){img.style.visibility='visible';img.dataset.stockLoaded='true';parent.classList.remove('stock-unavailable');}
     img.addEventListener('error',retry);
-    img.addEventListener('load',function(){img.style.visibility='visible';img.dataset.stockLoaded='true';});
-    if(img.complete && !img.naturalWidth)retry();
+    img.addEventListener('load',loaded);
+    if(img.complete){if(img.naturalWidth)loaded();else retry();}
   });
 })();
