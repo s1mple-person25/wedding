@@ -8,8 +8,14 @@ function openInvitation(){
  // Start both media elements inside the user's tap (required by iOS).
  startMusic();
  video.play().catch(()=>{});
- function finish(){cover.hidden=true;cover.classList.remove('opening');cover.classList.add('gone');cover.setAttribute('aria-hidden','true');main.inert=false;document.body.classList.remove('locked');$('welcome').querySelector('.reveal')?.classList.add('visible');}
- setTimeout(finish,reduced?0:1750);
+ function finish(){cover.hidden=true;cover.classList.remove('opening','letter-exit');cover.classList.add('gone');cover.setAttribute('aria-hidden','true');main.inert=false;document.body.classList.remove('locked');$('welcome').querySelector('.reveal')?.classList.add('visible');}
+ // Let the letter emerge, hold it on screen, then dissolve into the video.
+ const holdEnd = reduced ? 2500 : 3600;
+ setTimeout(()=>{
+  try { video.currentTime = 0; } catch(e) {}
+  cover.classList.add('letter-exit');
+  setTimeout(finish,reduced?0:800);
+ },holdEnd);
 }
 $('open').addEventListener('click',e=>{e.preventDefault();openInvitation()});
 $('open').addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();openInvitation()}});

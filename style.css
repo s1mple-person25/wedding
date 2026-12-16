@@ -73,3 +73,17 @@ html{color-scheme:dark;background:#000}body{background:#000}.site,.cover-stage{c
 .date-art.stock-unavailable{display:none}
 .quote.stock-unavailable{background:linear-gradient(145deg,#555,#292929)}
 .scene.stock-unavailable{background:linear-gradient(145deg,#555,#292929)}
+
+/* v5.5: three-stage opening — reveal the letter, hold, dissolve. */
+.envelope-cover{transition:opacity .8s ease;}
+.envelope-cover.opening{opacity:1;background:#121110;pointer-events:none;}
+.envelope-cover.opening .cover-stage{background:#f2eee7;}
+.envelope-letter{top:50%;height:43%;max-height:380px;transform:translateY(12%);gap:clamp(7px,1.8vh,16px);padding:20px 10px;text-align:center;border:1px solid #d5cec2;}
+.envelope-letter::before{content:"";position:absolute;inset:8px;border:1px solid #c9c1b4;pointer-events:none;}
+.envelope-cover.opening .envelope-letter{transform:translateY(-50%);opacity:1;}
+.letter-kicker{font:10px var(--sans);text-transform:uppercase;letter-spacing:.24em;color:#756c60;}
+.letter-title{font-family:var(--serif);font-size:clamp(27px,7vw,44px);line-height:1.04;font-weight:400;color:#292623;}
+.letter-divider{width:36px;height:1px;background:#a89c8c;}
+.envelope-letter .script{font-size:clamp(22px,6vw,36px);line-height:1.15;}
+.envelope-cover.opening.letter-exit{opacity:0;}
+@media(max-height:590px){.envelope-letter{height:54%;gap:6px;padding:12px 10px}.letter-title{font-size:26px}.envelope-letter .script{font-size:22px}.letter-date{font-size:10px}}
