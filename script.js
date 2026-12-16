@@ -18,18 +18,3 @@ const target=new Date(WEDDING_CONFIG.date).getTime();function tick(){let s=Math.
 function saveFile(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}$('calendar').addEventListener('click',()=>saveFile(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Demo//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:wedding-20270710@example.invalid','DTSTAMP:20261215T000000Z','DTSTART;VALUE=DATE:20270710','DTEND;VALUE=DATE:20270711','SUMMARY:Свадьба Сергея и Алины','LOCATION:База отдыха «Подснежники»\\, Смоленск\\, СНТ «Славутич»','URL:https://yandex.ru/maps/-/CXXEeCKi','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar;charset=utf-8','wedding.ics'));
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details[open]').forEach(other=>{if(other!==d)other.open=false})}));
 
-(function(){
-  document.querySelectorAll('img[data-stock-fallback]').forEach(function(img){
-    const alternatives=img.dataset.stockFallback.split('|').filter(Boolean);
-    const parent=img.parentElement;
-    function retry(){
-      img.style.visibility='hidden';
-      if(alternatives.length){img.src=alternatives.shift();}
-      else{img.dataset.stockLoaded='false';parent.classList.add('stock-unavailable');}
-    }
-    function loaded(){img.style.visibility='visible';img.dataset.stockLoaded='true';parent.classList.remove('stock-unavailable');}
-    img.addEventListener('error',retry);
-    img.addEventListener('load',loaded);
-    if(img.complete){if(img.naturalWidth)loaded();else retry();}
-  });
-})();
